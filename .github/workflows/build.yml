@@ -6,12 +6,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -o FRozeNVisual.zip
+      - run: sed -i 's/"category.frozenvisual"/KeyBinding.Category.MISC/g' FRozeNVisual/src/client/java/com/frozen/visual/client/FrozenVisualClient.java
+      - run: sed -i 's/context.drawBorder(x, y, boxWidth, boxHeight, 0xFF00E5FF);/context.fill(x, y, x + boxWidth, y + 1, 0xFF00E5FF);/g' FRozeNVisual/src/client/java/com/frozen/visual/client/FrozenMenuScreen.java
       - uses: actions/setup-java@v4
         with:
           java-version: '25'
           distribution: 'temurin'
-      - run: chmod +x FRozeNVisual/gradlew
-      - run: cd FRozeNVisual && ./gradlew build
+      - run: chmod +x FRozeNVisual/gradlew && cd FRozeNVisual && ./gradlew build
       - uses: actions/upload-artifact@v4
         with:
           name: FRozeN-Visual-Mod
