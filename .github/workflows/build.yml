@@ -1,0 +1,19 @@
+name: Build Mod
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -o FRozeNVisual.zip
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+      - run: chmod +x FRozeNVisual/gradlew
+      - run: cd FRozeNVisual && ./gradlew build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FRozeN-Visual-Mod
+          path: FRozeNVisual/build/libs/*.jar
+          
